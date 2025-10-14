@@ -2,6 +2,7 @@
 using Domain.ValueObjects.Role;
 using Domain.ValueObjects.Status;
 using Domain.ValueObjects.User;
+using Infrastructure.EF.Constants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -9,9 +10,6 @@ namespace Infrastructure.EF.Configurations
 {
     internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
     {
-        private const string Case_Insensitive = "SQL_Latin1_General_CP1_CI_AS";
-        private const string Case_Sensitive = "SQL_Latin1_General_CP1_CS_AS";
-
         public void Configure(EntityTypeBuilder<User> builder)
         {
             builder.ToTable("Users");
@@ -29,7 +27,7 @@ namespace Infrastructure.EF.Configurations
                 .HasColumnName("Login")
                 .HasConversion(login => login.Value, dbValue => new Login(dbValue))
                 .HasMaxLength(Login.MAX_LENGTH)
-                .UseCollation(Case_Insensitive)
+                .UseCollation(PostgresConstants.COLLATION_NAME)
                 .IsUnicode(false)
                 .IsRequired();
 
@@ -40,7 +38,7 @@ namespace Infrastructure.EF.Configurations
                 .HasColumnName("UserName")
                 .HasConversion(userNmae => userNmae.Value, dbValue => new UserName(dbValue))
                 .HasMaxLength(UserName.MAX_LENGTH)
-                .UseCollation(Case_Insensitive)
+                .UseCollation(PostgresConstants.COLLATION_NAME)
                 .IsUnicode(false)
                 .IsRequired();
 
@@ -48,7 +46,7 @@ namespace Infrastructure.EF.Configurations
             builder.Property(user => user.HashPassword)
                 .HasColumnName("HashPassword")
                 .HasConversion(password => password.Value, dbValue => new HashPassword(dbValue))
-                .UseCollation(Case_Insensitive)
+                .UseCollation(PostgresConstants.COLLATION_NAME)
                 .IsUnicode(false)
                 .IsRequired();
 
@@ -56,7 +54,7 @@ namespace Infrastructure.EF.Configurations
             builder.Property(user => user.Mail)
                 .HasColumnName("Mail")
                 .HasConversion(mail => mail.Value, dbValue => new Mail(dbValue))
-                .UseCollation(Case_Insensitive)
+                .UseCollation(PostgresConstants.COLLATION_NAME)
                 .IsUnicode(false)
                 .IsRequired();
 

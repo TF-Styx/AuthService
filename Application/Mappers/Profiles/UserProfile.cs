@@ -13,7 +13,8 @@ namespace Application.Mappers.Profiles
                 .ForMember(dest => dest.Login, opt => opt.MapFrom(src => src.Login.Value))
                 .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.UserName.Value))
                 .ForMember(dest => dest.Mail, opt => opt.MapFrom(src => src.Mail.Value))
-                .ForMember(dest => dest.IdStatus, opt => opt.MapFrom(src => src.IdStatus.Value));
+                .ForMember(dest => dest.IdStatus, opt => opt.MapFrom(src => src.IdStatus.Value))
+                .ForMember(dest => dest.IdRole, opt => opt.MapFrom(src => src.IdRole.Value));
         }
     }
 }

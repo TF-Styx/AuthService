@@ -14,7 +14,7 @@ namespace Infrastructure.Ioc
 
             services.AddDbContext<AuthDbContext>(options =>
             {
-                options.UseSqlServer(connectionString);
+                options.UseNpgsql(connectionString);
             });
 
             services.AddScoped<IApplicationDbContext>(provider => provider.GetRequiredService<AuthDbContext>());

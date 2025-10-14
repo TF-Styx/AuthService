@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
@@ -11,13 +12,23 @@ namespace Infrastructure.EF.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.Sql(
+              sql: @"
+                    CREATE COLLATION case_insensitive (
+                      PROVIDER = 'icu', 
+                      LOCALE = 'und-u-ks-level2', 
+                      DETERMINISTIC = FALSE
+                    );",
+
+              suppressTransaction: true);
+
             migrationBuilder.CreateTable(
                 name: "Roles",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Name = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -28,9 +39,9 @@ namespace Infrastructure.EF.Migrations
                 name: "Statuses",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Name = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -41,16 +52,16 @@ namespace Infrastructure.EF.Migrations
                 name: "Users",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Login = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: false, collation: "SQL_Latin1_General_CP1_CI_AS"),
-                    UserName = table.Column<string>(type: "varchar(100)", unicode: false, maxLength: 100, nullable: false, collation: "SQL_Latin1_General_CP1_CI_AS"),
-                    HashPassword = table.Column<string>(type: "varchar(max)", unicode: false, nullable: false, collation: "SQL_Latin1_General_CP1_CI_AS"),
-                    Mail = table.Column<string>(type: "varchar(900)", unicode: false, nullable: false, collation: "SQL_Latin1_General_CP1_CI_AS"),
-                    DateRegistration = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DateEntry = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DateUpdate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    IdRole = table.Column<int>(type: "int", nullable: false),
-                    IdStatus = table.Column<int>(type: "int", nullable: false)
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    Login = table.Column<string>(type: "character varying(50)", unicode: false, maxLength: 50, nullable: false, collation: "case_insensitive"),
+                    UserName = table.Column<string>(type: "character varying(100)", unicode: false, maxLength: 100, nullable: false, collation: "case_insensitive"),
+                    HashPassword = table.Column<string>(type: "text", unicode: false, nullable: false, collation: "case_insensitive"),
+                    Mail = table.Column<string>(type: "text", unicode: false, nullable: false, collation: "case_insensitive"),
+                    DateRegistration = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    DateEntry = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    DateUpdate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    IdRole = table.Column<int>(type: "integer", nullable: false),
+                    IdStatus = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
